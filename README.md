@@ -14,13 +14,13 @@ O projeto, embora apresentado como o portfólio de um fotógrafo fictício chama
 
 ## ✨ Visualização do Projeto
 
-**Página de Trabalhos com Carrossel Animado**
-![Página de Trabalhos](./previews/work.gif)
+**Página de Trabalhos**
+![Página de Trabalhos](./previews/projects.png)
 
 **Página Inicial**
 ![Página Inicial](./previews/home.png)
 
-**Página Sobre com Efeito Parallax**
+**Página Sobre**
 ![Página Sobre](./previews/about.png)
 
 ---
