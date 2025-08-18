@@ -25,13 +25,76 @@
   flex-direction: column;
   align-items: flex-end;
 }
-
 .footer-nav-item {
   width: 50%;
   padding: 1em 0;
   display: flex;
   justify-content: space-between;
   border-top: 1px dashed var(--fg);
+
+  /* Propriedades para animação */
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+
+  /* Pseudo-elemento para efeito de fundo */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--fg);
+    transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 0;
+  }
+
+  /* Garantir que o texto fique sobre o fundo */
+  span {
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+
+  /* Estilo da seta */
+  span:last-child {
+    transform: translateX(0);
+    opacity: 0.7;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+}
+
+/* Efeitos de hover para nav items */
+.footer-nav-item:hover {
+  padding-left: 0.5rem;
+  border-color: transparent;
+
+  /* Animar fundo */
+  &::before {
+    left: 0;
+  }
+
+  /* Animar texto */
+  span {
+    color: var(--bg);
+    letter-spacing: 0.02em;
+  }
+
+  /* Animar seta */
+  span:last-child {
+    transform: translateX(-0.5rem);
+    opacity: 1;
+  }
+}
+
+.footer-nav-item:last-child {
+  border-bottom: 1px dashed var(--fg);
+
+  &:hover {
+    border-bottom-color: transparent;
+  }
 }
 
 .footer-nav-item:last-child {
@@ -73,6 +136,37 @@
 
 .footer-copyright-line p:nth-child(2) {
   text-align: right;
+}
+
+/* Efeito para dispositivos touch nos nav items */
+@media (hover: none) and (pointer: coarse) {
+  .footer-nav-item:hover {
+    padding-left: 1em;
+    border-color: var(--fg);
+
+    &::before {
+      left: -100%;
+    }
+
+    span {
+      color: var(--fg);
+      letter-spacing: 0;
+    }
+
+    span:last-child {
+      transform: translateX(0);
+      opacity: 0.7;
+    }
+  }
+
+  /* Efeito apenas no active para mobile */
+  .footer-nav-item:active {
+    background-color: var(--fg200);
+
+    span {
+      color: var(--bg);
+    }
+  }
 }
 
 @media (max-width: 1000px) {

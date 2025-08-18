@@ -139,6 +139,58 @@
   aspect-ratio: 1;
   border: 1px dashed var(--fg);
   border-radius: 1em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--fg);
+    transform: translateY(100%);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 0;
+  }
+
+  .animated-copy {
+    position: relative;
+    z-index: 1;
+    transition: color 0.4s ease;
+  }
+}
+
+.hobby:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: transparent;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+
+  &::before {
+    transform: translateY(0%);
+  }
+
+  /* Selecionar o elemento h4 dentro do AnimatedCopy */
+  .animated-copy {
+    color: var(--bg) !important;
+    transform: scale(1.05);
+
+    h4,
+    [class^="line-"],
+    [class^="line-inner-"] {
+      color: var(--bg) !important;
+      letter-spacing: 0.02em;
+    }
+  }
+}
+
+.hobbies:hover .hobby:not(:hover) {
+  opacity: 0.6;
+  transform: scale(0.95);
 }
 
 @media (max-width: 1000px) {
@@ -154,7 +206,23 @@
   }
 
   .hobbies {
+    padding: 1.25em;
     padding-bottom: 0;
+    flex-direction: column;
+    gap: 1.25em;
+  }
+
+  .hobby {
+    aspect-ratio: 5/3;
+
+    &:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+  }
+
+  .hobbies:hover .hobby:not(:hover) {
+    opacity: 1;
+    transform: none;
   }
 
   .home-work {
@@ -163,14 +231,5 @@
 
   .home-work-list {
     width: 100%;
-  }
-
-  .hobbies {
-    flex-direction: column;
-    gap: 1.25em;
-  }
-
-  .hobby {
-    aspect-ratio: 5/3;
   }
 }

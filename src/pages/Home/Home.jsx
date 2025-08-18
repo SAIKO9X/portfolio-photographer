@@ -6,6 +6,7 @@ import AnimatedCopy from "../../components/AnimatedCopy/AnimatedCopy";
 import Reviews from "../../components/Reviews/Reviews";
 import ContactForm from "../../components/ContactForm/ContactForm";
 import Footer from "../../components/Footer/Footer";
+import ScrollIndicator from "../../components/ScrollIndicator/ScrollIndicator";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ReactLenis from "lenis/react";
@@ -154,6 +155,8 @@ const Home = () => {
               Viana
             </AnimatedCopy>
           </div>
+
+          <ScrollIndicator />
         </section>
 
         <section ref={stickyTitlesRef} className="sticky-titles">
